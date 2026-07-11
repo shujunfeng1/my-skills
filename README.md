@@ -1,6 +1,6 @@
 # My Skills
 
-个人技能库 — 可复用的 WorkBuddy Skills 集合。
+个人技能库 — 可复用的Skills(任意AI工具皆可用，以下以workbuddy为例) 集合。
 
 每个 Skill 是一个独立的目录，包含完整的用法说明、使用场景、代码模板和参考文档。
 
