@@ -1,0 +1,5 @@
+interface:
+  display_name: "业务案例长图"
+  short_description: "将销售与运营实战案例整理为统一风格的HTML长图海报"
+  brand_color: "#CC785C"
+  default_prompt: "Use $business-case-long-poster to turn this business case into a self-contained HTML long poster and a full-page PNG preview."

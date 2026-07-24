@@ -9,6 +9,7 @@
 | Skill | 说明 | 触发场景 |
 |-------|------|---------|
 | [email-dashboard-auto](./email-dashboard-auto/) | 邮件附件自动同步成网页数据看板 | 每天收到带 Excel 附件的邮件，需要自动生成可视化看板并部署到网页 |
+| [business-case-long-poster](./business-case-long-poster/) | 将销售、运营与成交复盘案例整理为统一风格的 HTML 长图海报 | 制作内部案例分享、实战复盘、培训物料或沉淀可复制打法 |
 
 ## 使用方式
 
@@ -39,19 +40,14 @@ WorkBuddy 会自动识别并在匹配场景下触发。
 ```
 my-skills/
 ├── README.md                          # 本文件
-└── email-dashboard-auto/              # Skill: 邮件看板自动化
-    ├── SKILL.md                       # 用法说明 + 使用场景 + 工作流
-    ├── references/                    # 参考文档
-    │   ├── config-guide.md            # 配置文件指南
-    │   ├── github-actions-setup.md    # GitHub 部署指南
-    │   └── pitfalls.md                # 踩坑记录
-    └── assets/                        # 代码模板
-        ├── email_reader.py            # IMAP 邮件读取
-        ├── excel_parser.py            # Excel 解析
-        ├── data_processor.py          # 数据聚合
-        ├── run_pipeline.py            # 管道入口
-        ├── settings.json              # 配置模板
-        ├── dashboard.html             # 看板页面模板
-        ├── update-dashboard.yml       # GitHub Actions 工作流模板
-        └── requirements.txt           # Python 依赖
+├── email-dashboard-auto/              # Skill: 邮件看板自动化
+│   ├── SKILL.md                       # 用法说明 + 使用场景 + 工作流
+│   ├── references/                    # 配置、部署与踩坑记录
+│   └── assets/                        # Python、HTML 与工作流模板
+└── business-case-long-poster/         # Skill: 业务案例分享长图
+    ├── SKILL.md                       # 核心工作流与交付要求
+    ├── agents/                        # 可选的 Agent 产品适配层
+    ├── references/                    # 内容、设计与跨工具规范
+    ├── assets/                        # 自包含 HTML 长图模板
+    └── scripts/                       # HTML 结构与编码校验脚本
 ```
