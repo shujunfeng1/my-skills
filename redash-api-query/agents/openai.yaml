@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redash API Query"
+  short_description: "通过API安全执行参数化Redash查询并导出多格式结果"
+  default_prompt: "Use $redash-api-query to execute a parameterized Redash query and export the results safely."
