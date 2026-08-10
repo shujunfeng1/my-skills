@@ -1,0 +1,54 @@
+name: __WORKFLOW_NAME__
+
+on:
+  workflow_dispatch:
+    inputs:
+      report_date:
+        description: "YYYY-MM-DD; blank uses today in Asia/Shanghai"
+        required: false
+        type: string
+      push_time:
+        description: "YYYY-MM-DD HH:MM; blank uses current Shanghai minute"
+        required: false
+        type: string
+      dry_run:
+        description: "Build without sending webhook"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+__CRON_LINES__
+
+permissions:
+  contents: read
+
+concurrency:
+  group: __CONCURRENCY_GROUP__
+  cancel-in-progress: false
+
+jobs:
+  run-leaderboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REDASH_BASE_URL: __REDASH_BASE_URL__
+      REDASH_QUERY_ID: "__QUERY_ID__"
+      REDASH_API_KEY: ${{ secrets.__REDASH_SECRET_NAME__ }}
+      WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+      TZ: Asia/Shanghai
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate and run
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s __AUTOMATION_DIR__ -p "test_*.py" -v
+          args=(--output-dir "$RUNNER_TEMP/leaderboard-output")
+          if [[ "${{ github.event.inputs.dry_run }}" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python __SCRIPT_PATH__ "${args[@]}"

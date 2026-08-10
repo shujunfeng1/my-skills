@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redash 红黑榜自动化"
+  short_description: "通过分步问询完成Redash取数、红黑榜设计与定时部署"
+  default_prompt: "Use $redash-leaderboard-automation to gather my requirements step by step and build a Redash-powered leaderboard automation."

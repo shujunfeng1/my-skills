@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "regional-sales-leaderboard",
+    "display_name": "区域销售红黑榜",
+    "deployment": "github",
+    "timezone": "Asia/Shanghai",
+    "run_days": "daily"
+  },
+  "redash": {
+    "base_url": "https://redash.example.com",
+    "query_id": 12345,
+    "auth_mode": "auto",
+    "api_key_env": "REDASH_API_KEY",
+    "date_parameter": "api_date",
+    "date_format": "YYYY-MM-DD",
+    "force_fresh": true
+  },
+  "columns": {
+    "entity_id": "oa_id",
+    "entity_name": "花名",
+    "hire_date": "入职日期",
+    "active_status": "在职状态",
+    "dimensions": {
+      "province": "省份",
+      "team": "团队"
+    }
+  },
+  "scope": {
+    "active_only": true,
+    "active_values": ["在职"],
+    "allowed_values": {
+      "省份": ["省区A", "省区B", "省区C"]
+    },
+    "exclude_entities": []
+  },
+  "rules": {
+    "new_hire_days": 7,
+    "new_hire_boundary": "days_since_hire < new_hire_days",
+    "new_hire_include_in_numerator": true,
+    "new_hire_include_in_denominator": false,
+    "new_hire_include_in_zero_alert": false,
+    "deduplicate_by": "oa_id",
+    "missing_hire_date": "include_and_warn",
+    "missing_dimension_label": "未分组",
+    "schedule_delay_window_minutes": 90
+  },
+  "boards": [
+    {
+      "id": "gmv",
+      "name": "区域-业绩红黑榜",
+      "metric": {
+        "type": "per_capita",
+        "value_field": "当日实付",
+        "format": "currency"
+      },
+      "dimensions": [
+        {"field": "省份", "label": "省区", "top": 3, "bottom": 3},
+        {"field": "团队", "label": "团队", "top": 5, "bottom": 5}
+      ],
+      "display": ["per_capita", "eligible_headcount"],
+      "zero_alert": {
+        "field": "当日实付",
+        "operator": "<=",
+        "value": 0,
+        "group_by": "省份"
+      },
+      "schedule_times": ["11:00", "15:00", "18:00"]
+    },
+    {
+      "id": "conversion",
+      "name": "区域-转化率红黑榜",
+      "metric": {
+        "type": "ratio",
+        "numerator_field": "下单客户数",
+        "denominator_field": "拜访客户数",
+        "format": "percent"
+      },
+      "supporting_metrics": [
+        {
+          "name": "人均拜访",
+          "type": "per_capita",
+          "value_field": "拜访客户数",
+          "format": "number"
+        }
+      ],
+      "dimensions": [
+        {"field": "省份", "label": "省区", "top": 3, "bottom": 3},
+        {"field": "团队", "label": "团队", "top": 5, "bottom": 5}
+      ],
+      "display": ["ratio", "supporting_metrics", "eligible_headcount"],
+      "zero_alert": {
+        "field": "拜访客户数",
+        "operator": "=",
+        "value": 0,
+        "group_by": "省份"
+      },
+      "schedule_times": ["11:05", "15:05", "18:05"]
+    }
+  ],
+  "delivery": {
+    "type": "wecom_webhook",
+    "webhook_env": "WECHAT_WEBHOOK_URL",
+    "message_type": "markdown",
+    "dry_run_first": true
+  }
+}
